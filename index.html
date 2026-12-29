@@ -6,10 +6,10 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#0b3b4a" />
     <title>D研（非公式）</title>
-    <script type="module" crossorigin src="./assets/game-BPIvJNwu.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/land-bundle-HXTCbXXv.js">
-    <link rel="modulepreload" crossorigin href="./assets/land-scene-TcniboaY.js">
-    <link rel="stylesheet" crossorigin href="./assets/land-scene-CG61kAWT.css">
+    <script type="module" crossorigin src="./assets/game-QhvZ-9Ss.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/land-bundle-5EwQPEyh.js">
+    <link rel="modulepreload" crossorigin href="./assets/land-scene-BLSSD99D.js">
+    <link rel="stylesheet" crossorigin href="./assets/land-scene-DhKXvDTT.css">
   </head>
   <body>
     <div id="app" class="app">
@@ -21,7 +21,7 @@
             <p id="g-chips" class="tb-chips"></p>
           </div>
         </div>
-        <p class="tb-notice">非公式のファンメイド（D研）。待ち時間は実測の記録を元にしたシミュレーション、混雑・確率は架空で、どれも実際のパークの予測ではありません。<a class="park-switch" href="?park=tdl">ランドへ切り替える</a></p>
+        <p class="tb-notice">非公式のファンメイド。数字は架空を含む試算です<a class="park-switch" href="?park=tdl">ランドへ</a></p>
       </header>
 
       <main class="views">
@@ -32,14 +32,15 @@
             <g id="g-clu"></g>
             <g id="g-top"></g>
           </svg>
+          <div class="mapsearch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="g-search" type="search" placeholder="施設・ショー・レストランを探す" aria-label="施設・ショー・レストランを名前で探す" autocomplete="off" enterkeyhint="search"/></div>
           <div class="chips" id="g-filters" role="group" aria-label="表示する種類"></div>
           <div class="maptools" role="group" aria-label="地図の操作">
-            <button type="button" class="round" id="g-zoom-in" aria-label="拡大">＋</button>
-            <button type="button" class="round" id="g-zoom-out" aria-label="縮小">－</button>
+            <button type="button" class="round extra" id="g-zoom-in" aria-label="拡大">＋</button>
+            <button type="button" class="round extra" id="g-zoom-out" aria-label="縮小">－</button>
             <button type="button" class="round" id="g-locate" aria-label="現在地へ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
             <button type="button" class="round" id="g-compass" aria-label="入場口が南（下）の向きに戻す。矢印は北"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="g-compass-needle"><path d="M12 1.5l4.6 10.5H7.4z" fill="#e0452f" stroke="#5a1a10" stroke-width=".6"/><path d="M12 22.5l-4.6-10.5h9.2z" fill="#f3e6c8" stroke="#5a4020" stroke-width=".6"/><circle cx="12" cy="12" r="1.6" fill="#3b2508"/><text x="12" y="9.4" text-anchor="middle" font-size="5" font-weight="900" fill="#fff">N</text></g></svg></button>
-            <button type="button" class="round" id="g-rot-left" aria-label="地図を左に回す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8.5A6.5 6.5 0 1 1 6 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3.8 5.2l3.9 3.6-5 1.1z" fill="currentColor"/></svg></button>
-            <button type="button" class="round" id="g-rot-right" aria-label="地図を右に回す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 8.5A6.5 6.5 0 1 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20.2 5.2l-3.9 3.6 5 1.1z" fill="currentColor"/></svg></button>
+            <button type="button" class="round extra" id="g-rot-left" aria-label="地図を左に回す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8.5A6.5 6.5 0 1 1 6 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3.8 5.2l3.9 3.6-5 1.1z" fill="currentColor"/></svg></button>
+            <button type="button" class="round extra" id="g-rot-right" aria-label="地図を右に回す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 8.5A6.5 6.5 0 1 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20.2 5.2l-3.9 3.6 5 1.1z" fill="currentColor"/></svg></button>
             <button type="button" class="round" id="g-fit" aria-label="全体を表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
           </div>
           <div class="timepill" role="group" aria-label="時間を進める">
