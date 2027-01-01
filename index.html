@@ -2,77 +2,333 @@
 <html lang="ja">
   <head>
     <meta charset="UTF-8" />
-    <!-- maximum-scale=1: iOS の自動拡大（ダブルタップ・入力欄）を止める。iOS 10 以降は指でつまむ拡大は引き続きできる --><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#0b3b4a" />
-    <title>D研（非公式）</title>
-    <script type="module" crossorigin src="./assets/game-BfI7D7Po.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/land-bundle-zWh8NQRI.js">
-    <link rel="modulepreload" crossorigin href="./assets/land-scene-CwJ98s7E.js">
-    <link rel="stylesheet" crossorigin href="./assets/land-scene-DhKXvDTT.css">
+    <!--
+      ホーム（2027-01-01、CEO「ホーム画面の UI/UX の見直しと SEO 対策」）。公開版ではこのファイルが index.html になる。
+      本文は HTML にそのまま書く（JavaScript を待たずに表示し、検索エンジンにも読める）。動くのは見本のタイムラインと保存数だけ（src/home-page.ts）。
+      画像ファイルは使わない（禁止素材の検査 P0-5）。図はすべて自作の SVG と CSS。
+    -->
+    <script>
+      // 前の住所（index.html?park=…）で来た人は、ゲームの画面へそのまま移す（公開版の index.html は 2027-01-01 まではゲームの画面だった）
+      (function () {
+        var q = location.search;
+        if (/[?&]park=/.test(q)) location.replace("game.html" + q);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>D研｜ディズニーランド・シーの1日を試せる攻略シミュレーター（非公式・無料）</title>
+    <meta name="description" content="東京ディズニーランド・東京ディズニーシーの回り方を、時計を進めながら試せる無料のシミュレーター（非公式）。実測の待ち時間の記録をもとに、ディズニー・プレミアアクセス、エントリー受付、ショーの鑑賞場所、食事まで試して、1日の結果を比べられます。登録不要・スマホ対応。" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://dken.toolboxjp.com/" />
+    <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1a20" media="(prefers-color-scheme: dark)" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="D研" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:url" content="https://dken.toolboxjp.com/" />
+    <meta property="og:title" content="D研｜ディズニーランド・シーの1日を、行く前に試せるシミュレーター（非公式）" />
+    <meta property="og:description" content="実測の待ち時間の記録をもとに、回り方・DPA・ショーの鑑賞場所まで試して、1日の結果を比べられる無料のシミュレーター。登録不要・スマホ対応。" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="D研｜ディズニーランド・シーの1日を、行く前に試せるシミュレーター（非公式）" />
+    <meta name="twitter:description" content="実測の待ち時間の記録をもとに、回り方・DPA・ショーの鑑賞場所まで試して、1日の結果を比べられる無料のシミュレーター。" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://dken.toolboxjp.com/#website",
+            "url": "https://dken.toolboxjp.com/",
+            "name": "D研",
+            "alternateName": "D研 ディズニー攻略シミュレーター",
+            "inLanguage": "ja",
+            "publisher": { "@id": "https://dken.toolboxjp.com/#org" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://dken.toolboxjp.com/#org",
+            "name": "ToolBoxJP",
+            "url": "https://toolboxjp.com/"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://dken.toolboxjp.com/#app",
+            "name": "D研",
+            "url": "https://dken.toolboxjp.com/",
+            "description": "東京ディズニーランド・東京ディズニーシーの1日を、時計を進めながら試せる非公式のシミュレーター。実測の待ち時間の記録をもとに、回り方・ディズニー・プレミアアクセス・エントリー受付・ショーの鑑賞場所・食事を試し、1日の結果を比べられる。",
+            "applicationCategory": "TravelApplication",
+            "applicationSubCategory": "テーマパークの攻略シミュレーター",
+            "operatingSystem": "Web ブラウザ（iPhone・Android・PC）",
+            "inLanguage": "ja",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+            "featureList": [
+              "写真のような立体の地図から行き先を選ぶ",
+              "実測の待ち時間の記録をもとにした待ち時間",
+              "ディズニー・プレミアアクセスとエントリー受付（抽選）",
+              "ショーの鑑賞場所（前列・後列・座り見）",
+              "モバイルオーダーとプライオリティ・シーティング",
+              "1日の結果（待った時間・歩いた距離・体験した数）"
+            ],
+            "publisher": { "@id": "https://dken.toolboxjp.com/#org" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://dken.toolboxjp.com/#faq",
+            "mainEntity": [
+              { "@type": "Question", "name": "D研は無料ですか？登録は必要ですか？", "acceptedAnswer": { "@type": "Answer", "text": "無料で、登録も不要です。iPhone・Android・PC のブラウザでそのまま使えます。プレイの保存はお使いの端末の中だけに残ります。" } },
+              { "@type": "Question", "name": "D研は公式のサービスですか？", "acceptedAnswer": { "@type": "Answer", "text": "いいえ。非公式のファンメイドのシミュレーターです。株式会社オリエンタルランドおよび Disney Enterprises, Inc. ならびにその関連会社とは関係がなく、承認・後援を受けていません。チケットや運営の最新情報は公式サイト・公式アプリで確認してください。" } },
+              { "@type": "Question", "name": "表示される待ち時間は本物ですか？", "acceptedAnswer": { "@type": "Answer", "text": "実際のパークの予測ではありません。Queue-Times.com に残る実測の記録（シーは人気9施設の11日分、ランドは2026年12月17日〜24日の8日分）をもとに、日の種類と混雑の度合いで組み立てた目安です。記録の無い施設や、入園者の動き・在庫・当選確率などは架空のモデルです。" } },
+              { "@type": "Question", "name": "ディズニー・プレミアアクセス（DPA）やエントリー受付も試せますか？", "acceptedAnswer": { "@type": "Answer", "text": "試せます。入園直後の購入や受付、購入できる時刻の間隔、売り切れ、ショーの指定の鑑賞エリアまで、D研の中で試せます。お金・在庫・当選確率は架空で、実際の購入や申し込みにはなりません。" } },
+              { "@type": "Question", "name": "スマホで使えますか？", "acceptedAnswer": { "@type": "Answer", "text": "使えます。スマホでは地図を指で動かし、下の欄で行動を選びます。写真のような地図を描けない端末では、軽い表示の地図に自動で切り替わります。" } },
+              { "@type": "Question", "name": "何かデータを送っていますか？", "acceptedAnswer": { "@type": "Answer", "text": "使いやすくするため、遊ばれ方の記録（訪問・パークの選択・どこまで進んだか）を、氏名などを含まない形で送っています。ゲーム内の『その他』から止められ、ブラウザの追跡拒否の設定にも従います。" } }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/home-CmYGGGu8.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/build-info.generated-C2y7FFxA.js">
+    <link rel="modulepreload" crossorigin href="./assets/usage-YSdYeSGt.js">
+    <link rel="stylesheet" crossorigin href="./assets/home-BlIZE0Qs.css">
   </head>
   <body>
-    <div id="app" class="app">
-      <header class="topbar" aria-label="いまの状況">
-        <div class="tb-row">
-          <div class="tb-clock"><span class="tb-label">時刻</span><span id="g-clock" class="tb-time">--:--</span></div>
-          <div class="tb-main">
-            <p id="g-status" class="tb-status" role="status" aria-live="polite">1日を始めてください</p>
-            <p id="g-chips" class="tb-chips"></p>
+    <a class="skip" href="#parks">パークを選ぶへ移動</a>
+    <header class="site">
+      <div class="wrap site-in">
+        <a class="brand" href="./" aria-label="D研 ホーム">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor"/><path d="M9 8h6.5c5 0 8.5 3.3 8.5 8s-3.5 8-8.5 8H9z" fill="none" stroke="var(--paper)" stroke-width="2.6" stroke-linejoin="round"/><circle cx="15.5" cy="16" r="2.2" fill="var(--brass)"/></svg>
+          <span class="brand-name">D研</span>
+          <span class="brand-tag">非公式</span>
+        </a>
+        <nav class="site-nav" aria-label="ページ内">
+          <a href="#features">できること</a>
+          <a href="#how">使い方</a>
+          <a href="#data">データ</a>
+          <a href="#faq">よくある質問</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-in">
+          <div class="hero-copy">
+            <p class="eyebrow">東京ディズニーランド・シーの攻略シミュレーター</p>
+            <h1 id="hero-title"><span class="nowrap">ディズニーの1日を、</span><br /><span class="nowrap">行く前に試せる。</span></h1>
+            <p class="lead">東京ディズニーランド・東京ディズニーシーの回り方を、時計を進めながら試せるシミュレーターです。どこへ行き、何に並び、いつ DPA を買うかで、1日の結果が変わります。</p>
+            <ul class="hero-points" aria-label="特長">
+              <li>無料・登録不要・スマホ対応</li>
+              <li>実測の待ち時間の記録が元</li>
+              <li>DPA・エントリー受付・鑑賞場所まで</li>
+            </ul>
+            <div class="hero-cta">
+              <a class="btn btn-sea" href="game.html?park=tds&amp;entry=home" data-park="tds">シーで試す</a>
+              <a class="btn btn-land" href="game.html?park=tdl&amp;entry=home" data-park="tdl">ランドで試す</a>
+            </div>
+          </div>
+
+          <figure class="demo" aria-label="画面の例：1日のタイムライン（数字は架空）">
+            <div class="demo-card" id="demo">
+              <div class="demo-top">
+                <span class="demo-label">時刻</span>
+                <span class="demo-clock" id="demo-clock">9:00</span>
+                <span class="demo-park">東京ディズニーシー</span>
+              </div>
+              <ol class="demo-list">
+                <li style="--i: 0"><span class="t">9:00</span><span class="k k-in">入園</span><span class="x">入口から1日がはじまる</span></li>
+                <li style="--i: 1"><span class="t">9:02</span><span class="k k-dpa">DPA</span><span class="x">人気の施設を購入。利用は 11:40〜</span></li>
+                <li style="--i: 2"><span class="t">9:14</span><span class="k k-ride">並ぶ</span><span class="x">待ち 35分 → 実際は 31分</span></li>
+                <li style="--i: 3"><span class="t">10:52</span><span class="k k-walk">歩く</span><span class="x">約6分・420m（道のりの線）</span></li>
+                <li style="--i: 4"><span class="t">12:30</span><span class="k k-dine">食事</span><span class="x">モバイルオーダーで受け取り</span></li>
+                <li style="--i: 5"><span class="t">18:30</span><span class="k k-show">ショー</span><span class="x">水辺の前列で鑑賞</span></li>
+              </ol>
+              <div class="demo-sum">
+                <div><span>体験</span><strong>11</strong></div>
+                <div><span>待った時間</span><strong>3時間12分</strong></div>
+                <div><span>歩いた距離</span><strong>9.8km</strong></div>
+              </div>
+            </div>
+            <figcaption>画面の例（数字は架空）</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="parks" class="parks" aria-labelledby="parks-title">
+        <div class="wrap">
+          <h2 id="parks-title" class="sec-title">どちらのパークで試しますか？</h2>
+          <div class="park-grid">
+            <a class="park park-sea" href="game.html?park=tds&amp;entry=home" data-park="tds">
+              <svg class="park-art" viewBox="0 0 240 120" aria-hidden="true">
+                <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc4d6"/><stop offset="1" stop-color="#2d7f98"/></linearGradient></defs>
+                <rect width="240" height="120" fill="url(#ga)"/>
+                <path d="M140 90l32-52 32 52z" fill="#8a5a44"/><path d="M160 58l12-20 12 20c-4 3-8 3-12 0s-8-3-12 0z" fill="#b5553c"/><path d="M172 36c-4-8 2-14 8-18" fill="none" stroke="#f3efe8" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+                <circle cx="60" cy="40" r="15" fill="none" stroke="#fff5dc" stroke-width="3"/><path d="M60 29l4 11-4 11-4-11z" fill="#fff5dc"/>
+                <path d="M0 92c20-8 40-8 60 0s40 8 60 0 40-8 60 0 40 8 60 0v28H0z" fill="#134a66"/><path d="M0 102c20-7 40-7 60 0s40 7 60 0 40-7 60 0 40 7 60 0" fill="none" stroke="#bfe6f0" stroke-width="2" opacity=".7"/>
+              </svg>
+              <span class="park-body">
+                <span class="park-name">東京ディズニーシー</span>
+                <span class="park-meta">基準日 2026-12-01・人気9施設の待ち時間は実測の記録が元</span>
+                <span class="park-saved" data-saved="tds" hidden></span>
+                <span class="park-go">シーで試す<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </a>
+            <a class="park park-land" href="game.html?park=tdl&amp;entry=home" data-park="tdl">
+              <svg class="park-art" viewBox="0 0 240 120" aria-hidden="true">
+                <defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c79a"/><stop offset="1" stop-color="#b9739a"/></linearGradient></defs>
+                <rect width="240" height="120" fill="url(#gb)"/>
+                <g fill="#f6ecf4"><path d="M96 96V60l8-10 8 10v36zM128 96V60l8-10 8 10v36zM110 96V46l10-14 10 14v50z"/></g>
+                <g fill="#5b4a9a"><path d="M96 60l8-14 8 14zM128 60l8-14 8 14zM110 46l10-20 10 20z"/></g>
+                <path d="M120 26v-8l8 3-8 3" fill="#c9423a"/>
+                <circle cx="196" cy="30" r="12" fill="#fff3d6" opacity=".9"/>
+                <path d="M0 100h240v20H0z" fill="#7a5a3a"/><path d="M0 100h240" stroke="#a07a52" stroke-width="3"/>
+                <g fill="#3f7a3a"><circle cx="56" cy="88" r="13"/><circle cx="74" cy="92" r="9"/><circle cx="184" cy="88" r="13"/><circle cx="166" cy="92" r="9"/></g>
+                <g fill="#5d9a4a"><circle cx="52" cy="84" r="6"/><circle cx="180" cy="84" r="6"/></g>
+              </svg>
+              <span class="park-body">
+                <span class="park-name">東京ディズニーランド</span>
+                <span class="park-meta">基準日 2026-12-23・待ち時間は実測の集計（8日分）が元</span>
+                <span class="park-saved" data-saved="tdl" hidden></span>
+                <span class="park-go">ランドで試す<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </span>
+            </a>
+          </div>
+          <p class="parks-sub">はじめての方は <a href="game.html?park=tds&amp;entry=home&amp;tour=1" data-park="tds">遊び方（8枚の案内）</a> から。どちらのパークも操作は同じです。</p>
+        </div>
+      </section>
+
+      <section id="features" class="features" aria-labelledby="features-title">
+        <div class="wrap">
+          <h2 id="features-title" class="sec-title">D研でできること</h2>
+          <p class="sec-lead">攻略記事を読むだけでは分からない「自分の回り方だと、どうなるか」を、1日ぶん試せます。</p>
+          <div class="feat-grid">
+            <article class="feat">
+              <svg class="feat-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 11l9-4 10 4 9-4v22l-9 4-10-4-9 4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 7v22M25 11v22" stroke="currentColor" stroke-width="2.4"/></svg>
+              <h3>立体の地図から行き先を選ぶ</h3>
+              <p>OpenStreetMap の道をもとにした写真のような地図。施設を押すと、そこまで歩く分と距離、道のりの線が出ます。拡大すると屋内の施設の中も見えます。</p>
+            </article>
+            <article class="feat">
+              <svg class="feat-ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="21" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 13v8l6 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M15 4h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <h3>時間帯で変わる待ち時間</h3>
+              <p>実測の待ち時間の記録から、朝の伸び方や夕方の下がり方まで組み立てています。表示の目安と、実際に並んだ時間の差も結果に残ります。</p>
+            </article>
+            <article class="feat">
+              <svg class="feat-ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="10" width="30" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M26 10v20" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 3"/><path d="M11 17h9M11 23h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <h3>DPA・エントリー受付</h3>
+              <p>ディズニー・プレミアアクセスの購入と、ショーのエントリー受付（抽選）を試せます。次に買える時刻、売り切れ、落選後の自由席まで再現します。</p>
+            </article>
+            <article class="feat">
+              <svg class="feat-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30c4-3 8-3 12 0s8 3 12 0 4-2 4-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 6l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7L20 20.3 14.1 24l1.7-6.7-5.3-4.4 6.9-.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+              <h3>ショーの鑑賞場所と場所取り</h3>
+              <p>水辺や沿道の鑑賞場所を前列・後列に分け、何時から待てばどこで見られるかを試せます。天候で中止になるショーもあります。</p>
+            </article>
+            <article class="feat">
+              <svg class="feat-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 6v12a4 4 0 0 0 8 0V6M14 6v28M28 6c-4 0-6 5-6 11h6v17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h3>食事の待ちも1日のうち</h3>
+              <p>レストランの待ち、モバイルオーダー、プライオリティ・シーティングを選べます。ピークを外すかどうかで、午後の回り方が変わります。</p>
+            </article>
+            <article class="feat">
+              <svg class="feat-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 33V7M7 33h27" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="12" y="19" width="5" height="10" rx="1" fill="currentColor"/><rect x="20" y="13" width="5" height="16" rx="1" fill="currentColor"/><rect x="28" y="22" width="5" height="7" rx="1" fill="currentColor"/></svg>
+              <h3>1日の結果を比べる</h3>
+              <p>体験した数、待った時間、歩いた距離、自由な時間を閉園後にまとめます。プレイは保存でき、回り方を変えて比べられます。</p>
+            </article>
           </div>
         </div>
-        <p class="tb-notice">非公式のファンメイド。数字は架空を含む試算です<a class="park-switch" href="?park=tdl">ランドへ</a></p>
-      </header>
+      </section>
 
-      <main class="views">
-        <section id="view-map" class="view view-map" aria-label="地図">
-          <svg id="g-map" class="map" role="group" aria-label="パークの地図（入場口が下）。矢印キーで移動、プラスとマイナスで拡大と縮小、角かっこで回転、N で入場口が下の向きに戻す" tabindex="0">
-            <g id="g-base"></g>
-            <g id="g-dyn"></g>
-            <g id="g-clu"></g>
-            <g id="g-top"></g>
-          </svg>
-          <div class="mapsearch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="g-search" type="search" placeholder="施設・ショー・レストランを探す" aria-label="施設・ショー・レストランを名前で探す" autocomplete="off" enterkeyhint="search"/></div>
-          <div class="chips" id="g-filters" role="group" aria-label="表示する種類"></div>
-          <div class="maptools" role="group" aria-label="地図の操作">
-            <button type="button" class="round extra" id="g-zoom-in" aria-label="拡大">＋</button>
-            <button type="button" class="round extra" id="g-zoom-out" aria-label="縮小">－</button>
-            <button type="button" class="round" id="g-locate" aria-label="現在地へ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-            <button type="button" class="round" id="g-compass" aria-label="入場口が南（下）の向きに戻す。矢印は北"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="g-compass-needle"><path d="M12 1.5l4.6 10.5H7.4z" fill="#e0452f" stroke="#5a1a10" stroke-width=".6"/><path d="M12 22.5l-4.6-10.5h9.2z" fill="#f3e6c8" stroke="#5a4020" stroke-width=".6"/><circle cx="12" cy="12" r="1.6" fill="#3b2508"/><text x="12" y="9.4" text-anchor="middle" font-size="5" font-weight="900" fill="#fff">N</text></g></svg></button>
-            <button type="button" class="round extra" id="g-rot-left" aria-label="地図を左に回す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8.5A6.5 6.5 0 1 1 6 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3.8 5.2l3.9 3.6-5 1.1z" fill="currentColor"/></svg></button>
-            <button type="button" class="round extra" id="g-rot-right" aria-label="地図を右に回す"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 8.5A6.5 6.5 0 1 0 18 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20.2 5.2l-3.9 3.6 5 1.1z" fill="currentColor"/></svg></button>
-            <button type="button" class="round" id="g-fit" aria-label="全体を表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-          </div>
-          <div class="timepill" role="group" aria-label="時間を進める">
-            <button type="button" data-adv="300">+5分</button>
-            <button type="button" data-adv="900">+15分</button>
-            <button type="button" data-adv="3600">+1時間</button>
-            <button type="button" id="g-until-free" title="移動・列・乗車など、いまの行動が終わるまで時間を進めます">行動が終わるまで</button>
-          </div>
-          <p class="attribution">地図データ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors（ODbL）</p>
-          <div id="g-sheet" class="sheet" data-state="hidden" role="region" aria-label="選んだ場所の詳細">
-            <button type="button" class="sheet-handle" id="g-sheet-handle" aria-label="詳細を広げる・たたむ"><span></span><small id="g-sheet-handle-label">詳細を広げる</small></button>
-            <div id="g-sheet-body" class="sheet-body"></div>
-          </div>
-        </section>
+      <section id="how" class="how" aria-labelledby="how-title">
+        <div class="wrap">
+          <h2 id="how-title" class="sec-title">使い方は3つだけ</h2>
+          <ol class="steps">
+            <li><span class="step-n">1</span><h3>パークと日を選ぶ</h3><p>そのまま始めても、混雑・天気・待ち時間の決め方を変えても遊べます。</p></li>
+            <li><span class="step-n">2</span><h3>地図で行き先を押す</h3><p>「ここへ行く」で歩いて、着いたら並ぶ・買う・食べるを選びます。</p></li>
+            <li><span class="step-n">3</span><h3>時計を進めて結果を見る</h3><p>＋5分・＋15分・行動が終わるまで。閉園すると1日の結果が出ます。</p></li>
+          </ol>
+        </div>
+      </section>
 
-        <section id="view-wait" class="view view-page" aria-label="待ち時間" hidden></section>
-        <section id="view-plan" class="view view-page" aria-label="マイプラン" hidden></section>
-        <section id="view-log" class="view view-page" aria-label="履歴" hidden></section>
-        <section id="view-more" class="view view-page" aria-label="その他" hidden></section>
-      </main>
+      <section class="ideas" aria-labelledby="ideas-title">
+        <div class="wrap">
+          <h2 id="ideas-title" class="sec-title">D研で確かめられる、よくある迷い</h2>
+          <div class="idea-grid">
+            <div class="idea"><h3>開園直後は、並ぶ？ それとも DPA が先？</h3><p>人気の施設へ走るか、先に DPA を買うか。両方のやり方で1日を通して、体験できた数を比べられます。</p></div>
+            <div class="idea"><h3>ショーの場所取りは、何分前から？</h3><p>待つ時間を長くするほど前の列に近づく一方、その間に乗れたはずの施設が減ります。その差を数字で見られます。</p></div>
+            <div class="idea"><h3>昼ごはんは、ピークを外すべき？</h3><p>モバイルオーダー、プライオリティ・シーティング、時間をずらす。午後の待ち時間との組み合わせで結果が変わります。</p></div>
+            <div class="idea"><h3>エリアをまたぐと、どれだけ歩く？</h3><p>行ったり来たりの回り方は、歩いた距離と移動の時間にそのまま出ます。地図の道のりの線で確かめられます。</p></div>
+          </div>
+          <p class="note">D研の結果は、実際のパークの予測ではありません。考え方を比べるための試算です。</p>
+        </div>
+      </section>
 
-      <nav class="tabbar" aria-label="画面の切り替え">
-        <button type="button" data-view="map" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg><span>地図</span></button>
-        <button type="button" data-view="wait"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>待ち時間</span></button>
-        <button type="button" data-view="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>マイプラン</span></button>
-        <button type="button" data-view="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>履歴</span></button>
-        <button type="button" data-view="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><span>その他</span></button>
-      </nav>
-      <div id="g-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="g-modal-title">
-        <div class="modal-card"><div id="g-modal-body"></div></div>
+      <section id="data" class="data" aria-labelledby="data-title">
+        <div class="wrap">
+          <h2 id="data-title" class="sec-title">待ち時間と地図のもと</h2>
+          <div class="data-grid">
+            <div class="data-item">
+              <p class="data-k">東京ディズニーシー</p>
+              <p class="data-v"><strong>9</strong>施設 × <strong>11</strong>日</p>
+              <p class="data-x">人気の施設の実測の記録をもとに、日の種類（平日・土日）と混雑の度合いで組み立てています。記録の無い施設は架空のモデルです。</p>
+            </div>
+            <div class="data-item">
+              <p class="data-k">東京ディズニーランド</p>
+              <p class="data-v"><strong>8</strong>日分の集計</p>
+              <p class="data-x">2026年12月17日〜24日の30分おきの記録を、シーと同じ形に組み立て直しています。</p>
+            </div>
+            <div class="data-item">
+              <p class="data-k">地図</p>
+              <p class="data-v">OpenStreetMap</p>
+              <p class="data-x">園内の道・建物・水辺の形は OpenStreetMap のデータ（ODbL）。見た目は D研 の独自の描き方です。</p>
+            </div>
+          </div>
+          <p class="src">出典：待ち時間の実測は <a href="https://queue-times.com/" rel="noopener" target="_blank">Queue-Times.com</a> の記録。地図データ © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap contributors</a>（ODbL）。入園者の動き・在庫・当選確率・金額は架空です。</p>
+        </div>
+      </section>
+
+      <section id="faq" class="faq" aria-labelledby="faq-title">
+        <div class="wrap">
+          <h2 id="faq-title" class="sec-title">よくある質問</h2>
+          <div class="faq-list">
+            <details><summary>D研は無料ですか？登録は必要ですか？</summary><p>無料で、登録も不要です。iPhone・Android・PC のブラウザでそのまま使えます。プレイの保存はお使いの端末の中だけに残ります。</p></details>
+            <details><summary>D研は公式のサービスですか？</summary><p>いいえ。非公式のファンメイドのシミュレーターです。株式会社オリエンタルランドおよび Disney Enterprises, Inc. ならびにその関連会社とは関係がなく、承認・後援を受けていません。チケットや運営の最新情報は公式サイト・公式アプリで確認してください。</p></details>
+            <details><summary>表示される待ち時間は本物ですか？</summary><p>実際のパークの予測ではありません。Queue-Times.com に残る実測の記録（シーは人気9施設の11日分、ランドは2026年12月17日〜24日の8日分）をもとに、日の種類と混雑の度合いで組み立てた目安です。記録の無い施設や、入園者の動き・在庫・当選確率などは架空のモデルです。</p></details>
+            <details><summary>ディズニー・プレミアアクセス（DPA）やエントリー受付も試せますか？</summary><p>試せます。入園直後の購入や受付、購入できる時刻の間隔、売り切れ、ショーの指定の鑑賞エリアまで、D研の中で試せます。お金・在庫・当選確率は架空で、実際の購入や申し込みにはなりません。</p></details>
+            <details><summary>スマホで使えますか？</summary><p>使えます。スマホでは地図を指で動かし、下の欄で行動を選びます。写真のような地図を描けない端末では、軽い表示の地図に自動で切り替わります。</p></details>
+            <details><summary>何かデータを送っていますか？</summary><p>使いやすくするため、遊ばれ方の記録（訪問・パークの選択・どこまで進んだか）を、氏名などを含まない形で送っています。ゲーム内の「その他」から止められ、ブラウザの追跡拒否の設定にも従います。</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="news" aria-labelledby="news-title">
+        <div class="wrap">
+          <h2 id="news-title" class="sec-title">更新情報</h2>
+          <ul class="news-list">
+            <li><time datetime="2026-12-29">2026.12.29</time>地図を拡大すると、マーメイドラグーンの屋内とワールドバザールのガラスの屋根の下が見えるように</li>
+            <li><time datetime="2026-12-29">2026.12.29</time>地図の上に検索。種類のボタンからエリアごとの一覧へ。「ここへ行く」に分と距離</li>
+            <li><time datetime="2026-12-27">2026.12.27</time>混雑「ふつう」を曜日の平均に。歩く速さを少し早歩きに</li>
+            <li><time datetime="2026-12-24">2026.12.24</time>ランドの待ち時間を実測の集計（8日分）に</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="final" aria-labelledby="final-title">
+        <div class="wrap final-in">
+          <h2 id="final-title">次のパークの日を、先に1回。</h2>
+          <div class="hero-cta">
+            <a class="btn btn-sea" href="game.html?park=tds&amp;entry=home" data-park="tds">シーで試す</a>
+            <a class="btn btn-land" href="game.html?park=tdl&amp;entry=home" data-park="tdl">ランドで試す</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p class="foot-brand">D研 <span>東京ディズニーリゾートの攻略シミュレーター（非公式）</span></p>
+        <p>D研は非公式のファンメイドのシミュレーターです。株式会社オリエンタルランドおよび Disney Enterprises, Inc. ならびにその関連会社とは関係がなく、承認・後援を受けていません。施設名などは各社の商標です。待ち時間・混雑・確率は実際のパークの予測ではありません。</p>
+        <p>使いやすくするため、遊ばれ方の記録（訪問・パークの選択・どこまで進んだか）を、氏名などを含まない形で akamaru の集計用サーバーへ送ります。ゲーム内の「その他」から止められます。</p>
+        <p>待ち時間の実測：<a href="https://queue-times.com/" rel="noopener" target="_blank">Queue-Times.com</a>　地図データ © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap contributors</a>（ODbL）</p>
       </div>
-      <div id="g-toast" class="toast" role="alert" hidden></div>
-    </div>
+    </footer>
   </body>
 </html>
